@@ -29,8 +29,17 @@ PAGES = {
     "cookie": ("Cookie policy · " + SUFFIX, "Il sito non utilizza cookie né strumenti di tracciamento.", ["cookie"]),
     "404": ("Pagina non trovata · " + SUFFIX, "La pagina cercata non esiste.", ["404"]),
     "contatti": ("Contatti · " + SUFFIX, "Richiedi un primo incontro per capire il processo.", ["contatti"]),
+    "imprese-edili": ("AI per imprese edili · " + SUFFIX,
+                       "Cosa può fare l'intelligenza artificiale in un'impresa edile: gare, computi, documenti di cantiere e segreteria. Le scelte tecniche e le responsabilità restano sempre all'impresa.",
+                       ["imprese-edili"]),
 }
 PAGE_FILE = {k: k + ".html" for k in PAGES}
+
+# Pagine di outreach: fuori dal menu principale (non in NAV) e non indicizzate,
+# con canonical verso la pagina generale più vicina.
+NOINDEX_CANON = {
+    "imprese-edili": "ambiti.html",
+}
 
 def nav(cur, cls=""):
     return "\n".join('      <a href="%s.html"%s>%s</a>' % (s, ' class="active" aria-current="page"' if s == cur else "", t) for s, t in NAV)
@@ -45,6 +54,11 @@ for slug, (title, desc, parts) in PAGES.items():
     foot += " · " + " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in [("privacy", "Privacy"), ("cookie", "Cookie")])
     html = (layout.replace("{{title}}", title).replace("{{desc}}", desc).replace("{{page}}", slug)
             .replace("{{nav}}", nav(slug)).replace("{{footnav}}", foot).replace("{{body}}", body))
+    if slug in NOINDEX_CANON:
+        extra = ('<meta name="robots" content="noindex">\n<link rel="canonical" href="https://www.stadera.tech/%s">'
+                  % NOINDEX_CANON[slug])
+        html = html.replace('<meta name="description" content="%s">' % desc,
+                             '<meta name="description" content="%s">\n%s' % (desc, extra))
     (OUT / (slug + ".html")).write_text(html, encoding="utf-8")
 for f in ("style.css", "fonts.css", "app.js"):
     shutil.copy(R / f, OUT / f)
