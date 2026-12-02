@@ -1,9 +1,22 @@
 # Genera il sito multipagina in dist/ (e dist.zip) da layout.html + pages/*.html.
-import re, shutil, zipfile, pathlib
+import re, shutil, zipfile, pathlib, sys
 
 R = pathlib.Path(__file__).parent
+sys.path.insert(0, str(R))
+import articoli
+
 OUT = R / "dist"
 rd = lambda f: (R / f).read_text(encoding="utf-8")
+
+def verso_cartella(html, prefix="../"):
+    # Dentro approfondimenti/ i link e gli asset relativi (style.css, ambiti.html, ...)
+    # vanno risaliti di una cartella; non tocca http(s)/data/#/mailto né chi è già "../".
+    def repl(m):
+        attr, val = m.group(1), m.group(2)
+        if val.startswith(("http://", "https://", "data:", "#", "mailto:", "../")):
+            return m.group(0)
+        return '%s="%s%s"' % (attr, prefix, val)
+    return re.sub(r'(href|src)="([^"]+)"', repl, html)
 
 NAV = [("ambiti", "Ambiti"), ("approccio", "Approccio"), ("strumenti", "Strumenti"),
        ("infrastruttura", "Infrastruttura"), ("chi-siamo", "Chi siamo")]
@@ -66,6 +79,34 @@ for f in (R / "server").glob("*"):
     shutil.copy(f, OUT / f.name)
 if (R / "img").exists():
     shutil.copytree(R / "img", OUT / "img")
+
+# Nuovi articoli di Approfondimenti: pagine singole in approfondimenti/<slug>.html.
+# La pagina di elenco con i filtri (Tutti / Studi professionali / Imprese) vive
+# già sul sito vero e non è in questo repository: qui non la tocchiamo, generiamo
+# solo le pagine dei nuovi articoli, pronte per essere aggiunte a quella cartella.
+ART_OUT = OUT / "approfondimenti"
+ART_OUT.mkdir(exist_ok=True)
+foot_art = " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in NAV + [("contatti", "Contatti")])
+foot_art += " · " + " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in [("privacy", "Privacy"), ("cookie", "Cookie")])
+for art in articoli.ARTICOLI:
+    corpo_html = "\n      ".join("<p>%s</p>" % p for p in art["corpo"])
+    body = (
+        '<section class="legal">\n'
+        '  <div class="wrap">\n'
+        '    <p class="eyebrow">%s</p>\n'
+        '    <h2>%s</h2>\n'
+        '    <p class="muted">%s</p>\n'
+        '    %s\n'
+        '    <p><a class="more" href="approfondimenti">Tutti gli approfondimenti</a></p>\n'
+        '  </div>\n'
+        '</section>\n'
+    ) % (art["categoria"], art["titolo"], art["data"], corpo_html)
+    title = art["titolo"] + " · " + SUFFIX
+    desc = art["corpo"][0][:200]
+    html = (layout.replace("{{title}}", title).replace("{{desc}}", desc).replace("{{page}}", "approfondimenti")
+            .replace("{{nav}}", nav("")).replace("{{footnav}}", foot_art).replace("{{body}}", body))
+    html = verso_cartella(html)
+    (ART_OUT / (art["slug"] + ".html")).write_text(html, encoding="utf-8")
 
 with zipfile.ZipFile(R / "sito.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for p in sorted(OUT.rglob("*")):
