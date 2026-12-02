@@ -10,13 +10,14 @@ rd = lambda f: (R / f).read_text(encoding="utf-8")
 
 def verso_cartella(html, prefix="../"):
     # Dentro approfondimenti/ i link e gli asset relativi (style.css, ambiti.html, ...)
-    # vanno risaliti di una cartella; non tocca http(s)/data/#/mailto né chi è già "../".
+    # vanno risaliti di una cartella; non tocca http(s)/data/#/mailto, chi è già "../",
+    # né un href scritto in JS per concatenazione (contiene un apice, es. "' + slug + '").
     def repl(m):
         attr, val = m.group(1), m.group(2)
         if val.startswith(("http://", "https://", "data:", "#", "mailto:", "../")):
             return m.group(0)
         return '%s="%s%s"' % (attr, prefix, val)
-    return re.sub(r'(href|src)="([^"]+)"', repl, html)
+    return re.sub(r'''(href|src)="([^"']+)"''', repl, html)
 
 NAV = [("ambiti", "Ambiti"), ("approccio", "Approccio"), ("strumenti", "Strumenti"),
        ("infrastruttura", "Infrastruttura"), ("chi-siamo", "Chi siamo")]
@@ -80,15 +81,43 @@ for f in (R / "server").glob("*"):
 if (R / "img").exists():
     shutil.copytree(R / "img", OUT / "img")
 
-# Nuovi articoli di Approfondimenti: pagine singole in approfondimenti/<slug>.html.
-# La pagina di elenco con i filtri (Tutti / Studi professionali / Imprese) vive
-# già sul sito vero e non è in questo repository: qui non la tocchiamo, generiamo
-# solo le pagine dei nuovi articoli, pronte per essere aggiunte a quella cartella.
+# Approfondimenti: elenco con filtri (Tutti / Studi professionali / Imprese) +
+# una pagina per articolo, tutte senza estensione (stesso schema di URL del
+# sito vero: /approfondimenti e /approfondimenti/<slug>). La pubblicazione è
+# automatica: ogni pagina confronta la data assegnata con la data del visitatore
+# e si attiva da sola, senza bisogno di ricaricare nulla quando arriva il giorno.
+MESI = ["", "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+        "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+def data_it(q):
+    y, m, d = q
+    return "%d %s %d" % (d, MESI[m], y)
+
+def data_iso(q):
+    y, m, d = q
+    return "%04d-%02d-%02d" % (y, m, d)
+
 ART_OUT = OUT / "approfondimenti"
 ART_OUT.mkdir(exist_ok=True)
 foot_art = " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in NAV + [("contatti", "Contatti")])
 foot_art += " · " + " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in [("privacy", "Privacy"), ("cookie", "Cookie")])
+
+GATE_JS = """
+<script>
+(function(){
+  var pub = %s; // YYYY-MM-DD
+  var oggi = new Date().toISOString().slice(0,10);
+  if (oggi < pub) {
+    document.getElementById('corpo-articolo').hidden = true;
+    document.getElementById('non-ancora').hidden = false;
+  }
+})();
+</script>
+"""
+
 for art in articoli.ARTICOLI:
+    data_pub = data_it(art["quando"])
+    data_pub_iso = data_iso(art["quando"])
     corpo_html = "\n      ".join("<p>%s</p>" % p for p in art["corpo"])
     body = (
         '<section class="legal">\n'
@@ -96,17 +125,84 @@ for art in articoli.ARTICOLI:
         '    <p class="eyebrow">%s</p>\n'
         '    <h2>%s</h2>\n'
         '    <p class="muted">%s</p>\n'
+        '    <div id="corpo-articolo">\n'
         '    %s\n'
+        '    </div>\n'
+        '    <p id="non-ancora" hidden>Questo articolo sarà pubblicato il %s.</p>\n'
         '    <p><a class="more" href="approfondimenti">Tutti gli approfondimenti</a></p>\n'
         '  </div>\n'
         '</section>\n'
-    ) % (art["categoria"], art["titolo"], art["data"], corpo_html)
+        '%s'
+    ) % (art["categoria"], art["titolo"], data_pub, corpo_html, data_pub, GATE_JS % repr(data_pub_iso).replace("'", '"'))
     title = art["titolo"] + " · " + SUFFIX
     desc = art["corpo"][0][:200]
     html = (layout.replace("{{title}}", title).replace("{{desc}}", desc).replace("{{page}}", "approfondimenti")
             .replace("{{nav}}", nav("")).replace("{{footnav}}", foot_art).replace("{{body}}", body))
     html = verso_cartella(html)
-    (ART_OUT / (art["slug"] + ".html")).write_text(html, encoding="utf-8")
+    (ART_OUT / art["slug"]).write_text(html, encoding="utf-8")
+
+# Dati per l'elenco: un piccolo array JS, filtrato e ordinato lato client.
+AREE = {"pmi": "Imprese", "studi": "Studi professionali"}
+righe_js = ",\n      ".join(
+    '{slug:%s,titolo:%s,categoria:%s,area:%s,data:%s,dataIt:%s,riassunto:%s}' % (
+        repr(a["slug"]), repr(a["titolo"]), repr(a["categoria"]), repr(a["area"]),
+        repr(data_iso(a["quando"])), repr(data_it(a["quando"])), repr(a["corpo"][0][:140].rstrip() + "…")
+    ) for a in articoli.ARTICOLI
+)
+elenco_body = """
+<section id="approfondimenti-elenco">
+  <div class="wrap">
+    <p class="eyebrow">Approfondimenti</p>
+    <h2>Approfondimenti</h2>
+    <p class="lead" style="max-width:700px">Cosa può fare l'AI nel lavoro di studi e imprese, in concreto.</p>
+    <p id="ae-tabs" style="margin-top:30px;display:flex;gap:22px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase">
+      <a data-area="" href="approfondimenti" style="color:var(--muted);text-decoration:none">Tutti</a>
+      <a data-area="studi" href="approfondimenti?area=studi" style="color:var(--muted);text-decoration:none">Studi professionali</a>
+      <a data-area="pmi" href="approfondimenti?area=pmi" style="color:var(--muted);text-decoration:none">Imprese</a>
+    </p>
+    <div class="grid" id="ae-grid" style="margin-top:36px"></div>
+    <p class="muted" id="ae-vuoto" hidden>Nessun articolo pubblicato ancora in questa categoria.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var ARTICOLI = [
+      %s
+  ];
+  var area = new URLSearchParams(location.search).get('area') || '';
+  var oggi = new Date().toISOString().slice(0,10);
+  var tabs = document.querySelectorAll('#ae-tabs a');
+  tabs.forEach(function(a){ if ((a.dataset.area || '') === area) { a.style.color = 'var(--ink)'; a.style.borderBottom = '1px solid var(--ink)'; } });
+  var pubblicati = ARTICOLI.filter(function(a){ return a.data <= oggi && (!area || a.area === area); });
+  pubblicati.sort(function(a,b){ return a.data < b.data ? 1 : -1; });
+  var grid = document.getElementById('ae-grid');
+  pubblicati.forEach(function(a){
+    var card = document.createElement('div');
+    card.className = 'card';
+    var link1 = a.slug, link2 = a.slug; // file gemello nella stessa cartella, nessun prefisso
+    card.innerHTML = '<p style="font:500 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px">' + a.categoria + ' · ' + a.dataIt + '</p>'
+      + '<h3><a href="' + link1 + '" style="color:inherit;text-decoration:none">' + a.titolo + '</a></h3>'
+      + '<p>' + a.riassunto + '</p>'
+      + '<a class="more" href="' + link2 + '">Leggi l\\'articolo</a>';
+    grid.appendChild(card);
+  });
+  document.getElementById('ae-vuoto').hidden = pubblicati.length > 0;
+})();
+</script>
+""" % righe_js
+
+title = "Approfondimenti · " + SUFFIX
+desc = "Cosa può fare l'intelligenza artificiale nel lavoro di studi professionali e imprese, in concreto: un articolo pratico alla volta."
+html = (layout.replace("{{title}}", title).replace("{{desc}}", desc).replace("{{page}}", "approfondimenti")
+        .replace("{{nav}}", nav("")).replace("{{footnav}}", foot_art).replace("{{body}}", elenco_body))
+html = verso_cartella(html)
+(ART_OUT / "index.html").write_text(html, encoding="utf-8")
+
+(ART_OUT / ".htaccess").write_text(
+    "# Le pagine articolo non hanno estensione: forziamo il tipo corretto.\n"
+    "<IfModule mod_mime.c>\n  ForceType text/html\n</IfModule>\n",
+    encoding="utf-8",
+)
 
 with zipfile.ZipFile(R / "sito.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for p in sorted(OUT.rglob("*")):
