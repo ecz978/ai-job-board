@@ -828,6 +828,52 @@ function splitHeadline() {
   });
   wrap(h);
 }
+/* Allestimento natalizio: attivo dal 10 dicembre al 7 gennaio (data del browser), ogni anno. */
+function isFestiveWindow(d) {
+  d = d || new Date();
+  const m = d.getMonth() + 1, day = d.getDate();
+  return (m === 12 && day >= 10) || (m === 1 && day <= 7);
+}
+function initXmas() {
+  const snow = $("xmas-snow");
+  if (!$("xmas-bar") || !isFestiveWindow()) return;
+  document.body.classList.add("xmas");
+  if (REDUCED || !snow) return;
+  const ctx = snow.getContext("2d");
+  let W, H, flakes = [], raf;
+  const resize = () => {
+    W = innerWidth; H = innerHeight;
+    const r = Math.min(window.devicePixelRatio || 1, 2);
+    snow.width = W * r; snow.height = H * r;
+    snow.style.width = W + "px"; snow.style.height = H + "px";
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    flakes = Array.from({ length: 46 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1.1 + Math.random() * 1.8, vy: 0.28 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.35, a: 0.3 + Math.random() * 0.35,
+      p: Math.random() * Math.PI * 2, gold: Math.random() < 0.18,
+    }));
+  };
+  const tick = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    flakes.forEach((f) => {
+      f.y += f.vy; f.x += f.vx + Math.sin(t * 0.0006 + f.p) * 0.15;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      if (f.x > W + 4) f.x = -4; if (f.x < -4) f.x = W + 4;
+      ctx.beginPath();
+      ctx.fillStyle = f.gold ? `rgba(200,160,74,${(f.a * 0.9).toFixed(2)})` : `rgba(72,110,190,${f.a.toFixed(2)})`;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(tick);
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(tick);
+  });
+  raf = requestAnimationFrame(tick);
+}
 function initScroll() {
   const bar = $("progress"), top = document.querySelector(".top");
   const on = () => {
@@ -1001,6 +1047,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initReveal();
   initNet();
+  initXmas();
   initScroll();
   armLive();
 

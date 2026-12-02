@@ -611,3 +611,17 @@ p.ph { display: inline-block; padding: 6px 10px; }
 .consenso a { text-decoration: underline; }
 #contatto label.consenso { display: flex; text-transform: none; letter-spacing: 0; font: 400 14px/1.5 var(--sans); color: #c9d3e6; margin: 4px 0 20px; }
 #contatto label.consenso a { color: #fff; }
+
+/* Allestimento natalizio della home: attivo solo dal 10 dicembre al 7 gennaio
+   (controllato da JS in app.js, initXmas). Fuori da quella finestra questi
+   elementi restano nascosti e il resto del sito non cambia. */
+#xmas-bar, #xmas-snow { display: none; }
+body.xmas #xmas-bar {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--night); color: #f3f6fb; font: 400 12.5px/1.5 var(--sans); letter-spacing: .01em;
+  text-align: center; padding: 9px max(16px, env(safe-area-inset-left, 0px)) 9px max(16px, env(safe-area-inset-right, 0px));
+}
+body.xmas #xmas-bar svg { width: 14px; height: 14px; flex: none; stroke: #d9b45c; }
+body.xmas #xmas-bar b { font-weight: 500; color: #fff; }
+body.xmas #xmas-snow { display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.xmas #xmas-snow { display: none; } }
