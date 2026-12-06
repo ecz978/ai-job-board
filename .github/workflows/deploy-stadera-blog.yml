@@ -1,0 +1,26 @@
+name: Deploy Stadera blog (_blog) su Aruba
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sito-societa/_deploy_blog/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy additivo su Aruba (solo cartella _blog)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.ARUBA_FTP_HOST }}
+          username: ${{ secrets.ARUBA_FTP_USER }}
+          password: ${{ secrets.ARUBA_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./sito-societa/_deploy_blog/
+          server-dir: /www.stadera.tech/_blog/
+          dangerous-clean-slate: false
