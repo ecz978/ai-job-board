@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'sito-societa/_deploy_blog/**'
+      - 'sito-societa/_deploy_img/**'
   workflow_dispatch:
 
 jobs:
@@ -23,4 +24,15 @@ jobs:
           protocol: ftps
           local-dir: ./sito-societa/_deploy_blog/
           server-dir: /www.stadera.tech/_blog/
+          dangerous-clean-slate: false
+
+      - name: Deploy additivo su Aruba (immagini pubbliche degli articoli)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.ARUBA_FTP_HOST }}
+          username: ${{ secrets.ARUBA_FTP_USER }}
+          password: ${{ secrets.ARUBA_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./sito-societa/_deploy_img/
+          server-dir: /www.stadera.tech/img/
           dangerous-clean-slate: false
