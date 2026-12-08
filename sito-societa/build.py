@@ -44,7 +44,7 @@ PAGES = {
     "404": ("Pagina non trovata · " + SUFFIX, "La pagina cercata non esiste.", ["404"]),
     "contatti": ("Contatti · " + SUFFIX, "Richiedi un primo incontro per capire il processo.", ["contatti"]),
     "imprese-edili": ("AI per imprese edili · " + SUFFIX,
-                       "Cosa può fare l'intelligenza artificiale in un'impresa edile: gare, computi, documenti di cantiere e segreteria. Le scelte tecniche e le responsabilità restano sempre all'impresa.",
+                       "Cosa può fare l'intelligenza artificiale in un'impresa edile: gare, computi, listini dei fornitori, documenti di cantiere e segreteria. Le scelte tecniche e le responsabilità restano sempre all'impresa.",
                        ["imprese-edili"]),
 }
 PAGE_FILE = {k: k + ".html" for k in PAGES}
