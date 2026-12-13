@@ -46,6 +46,9 @@ PAGES = {
     "imprese-edili": ("AI per imprese edili · " + SUFFIX,
                        "Cosa può fare l'intelligenza artificiale in un'impresa edile: gare, computi, listini dei fornitori, documenti di cantiere e segreteria. Le scelte tecniche e le responsabilità restano sempre all'impresa.",
                        ["imprese-edili"]),
+    "distributori": ("AI per distributori e grossisti · " + SUFFIX,
+                      "Ordini che arrivano per mail, listini dei fornitori, fatture e bolle, richieste di prezzo: come un software legge questi documenti e li porta nel gestionale, con le decisioni sempre alle persone.",
+                      ["distributori"]),
 }
 PAGE_FILE = {k: k + ".html" for k in PAGES}
 
@@ -53,6 +56,7 @@ PAGE_FILE = {k: k + ".html" for k in PAGES}
 # con canonical verso la pagina generale più vicina.
 NOINDEX_CANON = {
     "imprese-edili": "ambiti.html",
+    "distributori": "ambiti.html",
 }
 
 def nav(cur, cls=""):
