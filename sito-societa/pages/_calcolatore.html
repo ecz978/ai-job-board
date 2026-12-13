@@ -14,11 +14,10 @@
       <div class="tool-in">
         <div class="field"><label class="l" for="pb-n">Persone che ricopiano dati <output id="o-pbn">2</output></label><input id="pb-n" type="range" min="1" max="20" step="1" value="2"></div>
         <div class="field"><label class="l" for="pb-h0">Ore al giorno, oggi <output id="o-pbh0">1,5</output></label><input id="pb-h0" type="range" min="0.5" max="6" step="0.25" value="1.5"></div>
-        <div class="field"><label class="l" for="pb-h1">Ore al giorno, con il software e il controllo <output id="o-pbh1">0,5</output></label><input id="pb-h1" type="range" min="0" max="3" step="0.25" value="0.5"></div>
         <div class="field"><label class="l" for="pb-c">Costo orario aziendale (€/h)</label><input id="pb-c" type="number" min="0" step="1" value="25"></div>
         <div class="field"><label class="l" for="pb-g">Giorni lavorativi all'anno</label><input id="pb-g" type="number" min="1" max="365" step="1" value="220"></div>
         <div class="field"><label class="l" for="pb-i">Costo del progetto (€)</label><input id="pb-i" type="number" min="0" step="500" value="10000"></div>
-        <p class="note">Il costo del progetto indicato è un esempio. Il prezzo reale è definito nella proposta, dopo l'ascolto del vostro caso.</p>
+        <p class="note">Il calcolo stima che, con il software e il controllo di una persona, il lavoro richieda circa un terzo del tempo di oggi. Il costo del progetto indicato è un esempio: il prezzo reale è definito nella proposta, dopo l'ascolto del vostro caso.</p>
       </div>
       <div class="tool-out" id="pb-out"></div>
     </div>
@@ -71,12 +70,10 @@
   var decF = function (x, d) { return x.toLocaleString("it-IT", { maximumFractionDigits: d === undefined ? 1 : d }); };
   var val = function (id) { return parseFloat(g(id).value) || 0; };
   function calc() {
-    var n = val("pb-n"), h0 = val("pb-h0"), h1 = val("pb-h1"), c = val("pb-c"), gg = val("pb-g"), inv = val("pb-i");
-    if (h1 > h0) { h1 = h0; g("pb-h1").value = h1; }
+    var n = val("pb-n"), h0 = val("pb-h0"), c = val("pb-c"), gg = val("pb-g"), inv = val("pb-i");
     g("o-pbn").textContent = n;
     g("o-pbh0").textContent = decF(h0, 2);
-    g("o-pbh1").textContent = decF(h1, 2);
-    var rec = Math.max(0, h0 - h1);
+    var rec = h0 * 2 / 3;
     var ore = n * rec * gg, valore = ore * c, mese = valore / 12;
     var pay = mese > 0 && inv > 0 ? inv / mese : null;
     var M = 24, cum = [], maxAbs = inv || 1;
@@ -106,7 +103,7 @@
       '<div class="range-scale"><span>Mese 1</span><span>Mese 12</span><span>Mese 24</span></div>' +
       '<p class="note" style="margin-top:14px">Barre dorate: investimento non ancora recuperato. Barre verdi: risultato positivo. Il calcolo presuppone che il tempo recuperato venga usato in attività utili.</p></div>';
   }
-  ["pb-n", "pb-h0", "pb-h1", "pb-c", "pb-g", "pb-i"].forEach(function (id) { g(id).addEventListener("input", calc); });
+  ["pb-n", "pb-h0", "pb-c", "pb-g", "pb-i"].forEach(function (id) { g(id).addEventListener("input", calc); });
   calc();
 })();
 </script>
