@@ -1,0 +1,113 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Calcolatore</p>
+      <h1>In quanto tempo<br><em>si ripaga un progetto di AI?</em></h1>
+      <p class="lead">Inserite quante persone ricopiano ordini, fatture e richieste ogni giorno e quanto costa il progetto. Il calcolo mostra le ore recuperate, il loro valore e il mese in cui l'investimento rientra. Le cifre di partenza sono un esempio: sostituitele con le vostre.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calcolatore">
+  <div class="wrap">
+    <div class="tool-grid" style="margin-top:0">
+      <div class="tool-in">
+        <div class="field"><label class="l" for="pb-n">Persone che ricopiano dati <output id="o-pbn">2</output></label><input id="pb-n" type="range" min="1" max="20" step="1" value="2"></div>
+        <div class="field"><label class="l" for="pb-h0">Ore al giorno, oggi <output id="o-pbh0">1,5</output></label><input id="pb-h0" type="range" min="0.5" max="6" step="0.25" value="1.5"></div>
+        <div class="field"><label class="l" for="pb-h1">Ore al giorno, con il software e il controllo <output id="o-pbh1">0,5</output></label><input id="pb-h1" type="range" min="0" max="3" step="0.25" value="0.5"></div>
+        <div class="field"><label class="l" for="pb-c">Costo orario aziendale (€/h)</label><input id="pb-c" type="number" min="0" step="1" value="25"></div>
+        <div class="field"><label class="l" for="pb-g">Giorni lavorativi all'anno</label><input id="pb-g" type="number" min="1" max="365" step="1" value="220"></div>
+        <div class="field"><label class="l" for="pb-i">Costo del progetto (€)</label><input id="pb-i" type="number" min="0" step="500" value="10000"></div>
+        <p class="note">Il costo del progetto indicato è un esempio. Il prezzo reale è definito nella proposta, dopo l'ascolto del vostro caso.</p>
+      </div>
+      <div class="tool-out" id="pb-out"></div>
+    </div>
+  </div>
+</section>
+
+<section id="calcolatore-limiti">
+  <div class="wrap">
+    <p class="eyebrow">Come leggere il risultato</p>
+    <h2>Una stima,<br><em>non una promessa.</em></h2>
+    <div class="grid" style="margin-top:44px">
+      <div class="card">
+        <h3>Il tempo non va a zero</h3>
+        <ul>
+          <li>Una persona controlla e conferma ogni dato: per questo nel calcolo restano ore di lavoro.</li>
+          <li>Il risparmio dipende da quanto sono ordinati i documenti e da quanto sono ripetitivi.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Il tempo recuperato va usato</h3>
+        <ul>
+          <li>Diventa un vantaggio economico se si traduce in più preventivi evasi, risposte più rapide o meno straordinari.</li>
+          <li>Se resta inutilizzato, il risparmio esiste solo sulla carta.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Si misura sul vostro caso</h3>
+        <ul>
+          <li>Con una prova gratuita su un documento reale, anche anonimizzato, si misura il tempo prima e dopo.</li>
+          <li>I numeri di questa pagina si sostituiscono così con quelli veri.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="cta-calcolatore">
+  <div class="wrap">
+    <p class="eyebrow">Primo passo</p>
+    <h2>Misuriamolo sui vostri documenti.</h2>
+    <p class="muted" style="max-width:620px">Mandateci un documento reale, anche anonimizzato: un ordine, una fattura, una richiesta di preventivo. Entro 48 ore vi restituiamo come il software lo leggerebbe, senza impegno.</p>
+    <div class="cta-row" style="margin-top:30px"><a class="btn hot" href="contatti.html">Richiedi la prova</a></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var g = function (id) { return document.getElementById(id); };
+  if (!g("pb-out")) return;
+  var eurF = function (n) { return Math.round(n).toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" }); };
+  var decF = function (x, d) { return x.toLocaleString("it-IT", { maximumFractionDigits: d === undefined ? 1 : d }); };
+  var val = function (id) { return parseFloat(g(id).value) || 0; };
+  function calc() {
+    var n = val("pb-n"), h0 = val("pb-h0"), h1 = val("pb-h1"), c = val("pb-c"), gg = val("pb-g"), inv = val("pb-i");
+    if (h1 > h0) { h1 = h0; g("pb-h1").value = h1; }
+    g("o-pbn").textContent = n;
+    g("o-pbh0").textContent = decF(h0, 2);
+    g("o-pbh1").textContent = decF(h1, 2);
+    var rec = Math.max(0, h0 - h1);
+    var ore = n * rec * gg, valore = ore * c, mese = valore / 12;
+    var pay = mese > 0 && inv > 0 ? inv / mese : null;
+    var M = 24, cum = [], maxAbs = inv || 1;
+    for (var m = 1; m <= M; m++) { var net = m * mese - inv; cum.push(net); if (Math.abs(net) > maxAbs) maxAbs = Math.abs(net); }
+    var half = 90, bars = cum.map(function (net, i) {
+      var h = Math.max(2, Math.round(Math.abs(net) / maxAbs * half));
+      var pos = net >= 0;
+      var style = "position:absolute;left:" + (i * 100 / M) + "%;width:" + (100 / M - 1) + "%;height:" + h + "px;" +
+        (pos ? "bottom:" + half + "px;background:var(--ok)" : "top:" + half + "px;background:#c9a24d") + ";border-radius:1px";
+      return '<i style="' + style + '" title="Mese ' + (i + 1) + ': ' + eurF(net) + '"></i>';
+    }).join("");
+    var payTxt = pay === null ? "non si ripaga con questi dati" : (pay <= M ? "circa " + decF(Math.ceil(pay), 0) + " mesi" : "oltre " + M + " mesi");
+    var good = pay !== null && pay <= 12;
+    g("pb-out").innerHTML =
+      '<div class="rs"><h3>Il conto <small>stima, non promessa</small></h3>' +
+      '<div class="two">' +
+      '<div class="box"><b>Ore recuperate</b><strong>' + decF(ore, 0) + ' h</strong><span>all\'anno, ' + decF(rec, 2) + ' h al giorno per ' + n + (n === 1 ? ' persona' : ' persone') + '</span></div>' +
+      '<div class="box ' + (good ? "good" : "") + '"><b>Valore del tempo</b><strong>' + eurF(valore) + '</strong><span>all\'anno, a ' + eurF(c) + ' l\'ora di costo aziendale</span></div>' +
+      '</div>' +
+      '<div class="two">' +
+      '<div class="box ' + (good ? "good" : "") + '"><b>Rientro dell\'investimento</b><strong>' + payTxt + '</strong><span>su un progetto da ' + eurF(inv) + '</span></div>' +
+      '<div class="box"><b>Dopo 24 mesi</b><strong>' + eurF(cum[M - 1]) + '</strong><span>risultato netto cumulato, investimento compreso</span></div>' +
+      '</div></div>' +
+      '<div class="rs"><h3>Risultato netto, mese per mese <small>24 mesi</small></h3>' +
+      '<div style="position:relative;height:' + (half * 2) + 'px;margin:8px 0 6px" aria-hidden="true">' + bars +
+      '<span style="position:absolute;left:0;right:0;top:' + half + 'px;border-top:1px solid var(--ink)"></span></div>' +
+      '<div class="range-scale"><span>Mese 1</span><span>Mese 12</span><span>Mese 24</span></div>' +
+      '<p class="note" style="margin-top:14px">Barre dorate: investimento non ancora recuperato. Barre verdi: risultato positivo. Il calcolo presuppone che il tempo recuperato venga usato in attività utili.</p></div>';
+  }
+  ["pb-n", "pb-h0", "pb-h1", "pb-c", "pb-g", "pb-i"].forEach(function (id) { g(id).addEventListener("input", calc); });
+  calc();
+})();
+</script>

@@ -49,6 +49,9 @@ PAGES = {
     "distributori": ("AI per distributori e grossisti · " + SUFFIX,
                       "Ordini che arrivano per mail, listini dei fornitori, fatture e bolle, richieste di prezzo: come un software legge questi documenti e li porta nel gestionale, con le decisioni sempre alle persone.",
                       ["distributori"]),
+    "calcolatore": ("In quanto tempo si ripaga un progetto di AI · " + SUFFIX,
+                    "Calcolatore: ore recuperate, valore del tempo e mese di rientro dell'investimento in un progetto di AI per leggere i documenti d'ufficio. Una stima, da sostituire con i vostri dati.",
+                    ["calcolatore"]),
 }
 PAGE_FILE = {k: k + ".html" for k in PAGES}
 
@@ -57,6 +60,7 @@ PAGE_FILE = {k: k + ".html" for k in PAGES}
 NOINDEX_CANON = {
     "imprese-edili": "ambiti.html",
     "distributori": "ambiti.html",
+    "calcolatore": "strumenti.html",
 }
 
 def nav(cur, cls=""):
