@@ -92,7 +92,7 @@
     var payTxt = pay === null ? "non si ripaga con questi dati" : (pay <= M ? "circa " + decF(Math.ceil(pay), 0) + " mesi" : "oltre " + M + " mesi");
     var good = pay !== null && pay <= 12;
     g("pb-out").innerHTML =
-      '<div class="rs"><h3>Il conto <small>stima, non promessa</small></h3>' +
+      '<div class="rs"><h3>Il conto</h3>' +
       '<div class="two">' +
       '<div class="box"><b>Ore recuperate</b><strong>' + decF(ore, 0) + ' h</strong><span>all\'anno, ' + decF(rec, 2) + ' h al giorno per ' + n + (n === 1 ? ' persona' : ' persone') + '</span></div>' +
       '<div class="box ' + (good ? "good" : "") + '"><b>Valore del tempo</b><strong>' + eurF(valore) + '</strong><span>all\'anno, a ' + eurF(c) + ' l\'ora di costo aziendale</span></div>' +
