@@ -1,9 +1,50 @@
+<style>
+.cx-hero-grid{display:grid;gap:48px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.cx-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.cx-live{background:var(--night);color:#e9eef7;border-radius:2px;padding:34px 34px 30px;position:relative;overflow:hidden}
+.cx-live::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(143,168,255,.28),transparent 70%)}
+.cx-live small{display:block;font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#93a0b6;margin-bottom:12px;position:relative}
+.cx-live .big{font:300 clamp(40px,5vw,60px) var(--display);letter-spacing:-.02em;line-height:1.05;color:#fff;margin:0;position:relative}
+.cx-live .big em{font-style:normal;font-weight:500;color:#8fa8ff}
+.cx-live p{color:#a9b5c9;font-size:15px;margin:14px 0 24px;position:relative}
+.cx-live .btn{position:relative}
+.cx-trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.cx-trust li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:9px}
+.cx-verdict{background:var(--night);color:#e9eef7;border-radius:2px;padding:26px 30px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cx-verdict h3{color:#fff;margin:0 0 6px;font-size:22px}
+.cx-verdict p{margin:0;color:#a9b5c9;font-size:14.5px;max-width:460px}
+.cx-verdict .btn{background:#e9eef7;color:var(--night);border-color:#e9eef7}
+.cx-verdict .btn:hover{background:transparent;color:#fff}
+.cx-steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:36px}
+.cx-step{border-top:2px solid var(--ink);padding-top:18px}
+.cx-step i{font:300 38px var(--display);font-style:normal;color:var(--accent);display:block;line-height:1;margin-bottom:12px}
+.cx-step h3{font-size:20px;margin-bottom:8px}
+.cx-step p{margin:0;font-size:15px;color:var(--muted)}
+.cx-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.cx-contact{margin-top:34px;display:flex;gap:10px 34px;flex-wrap:wrap;font-size:15px;color:#a9b5c9}
+.cx-contact a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.cx-contact a:hover{border-color:#fff}
+.cx-bar{display:none}
+@media(max-width:700px){
+  .cx-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--night);padding:10px 16px;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .cx-bar span{color:#cbd5e6;font-size:13px;line-height:1.3}
+  .cx-bar .btn{padding:10px 16px;font-size:11.5px;white-space:nowrap}
+  body{padding-bottom:64px}
+}
+</style>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap cx-hero-grid" style="position:relative;z-index:1">
     <div>
       <p class="eyebrow">Calcolatore</p>
       <h1>In quanto tempo<br><em>si ripaga un progetto di AI?</em></h1>
-      <p class="lead">Inserite quante persone ricopiano ordini, fatture e richieste ogni giorno e quanto costa il progetto. Il calcolo mostra le ore recuperate, il loro valore e il mese in cui l'investimento rientra. Le cifre di partenza sono un esempio: sostituitele con le vostre.</p>
+      <p class="lead">Inserite quante persone ricopiano ordini, fatture e richieste ogni giorno e quanto costa il progetto. Vedete subito le ore recuperate, il loro valore e il mese in cui l'investimento rientra.</p>
+      <ul class="cx-trust"><li>Nessuna registrazione</li><li>Nessun dato inviato</li><li>Cifre di esempio, modificabili</li></ul>
+    </div>
+    <div class="cx-live" aria-live="polite">
+      <small>Con i valori di esempio</small>
+      <p class="big" id="cx-big">&nbsp;</p>
+      <p id="cx-sub">&nbsp;</p>
+      <a class="btn hot" href="#calcolatore">Cambia i numeri</a>
     </div>
   </div>
 </section>
@@ -53,14 +94,29 @@
   </div>
 </section>
 
+<section id="come-funziona">
+  <div class="wrap">
+    <p class="eyebrow">La prova</p>
+    <h2>Dal calcolo ai numeri veri, in tre passi.</h2>
+    <div class="cx-steps">
+      <div class="cx-step"><i>1</i><h3>Ci mandate un documento</h3><p>Un ordine, una fattura, una richiesta di preventivo. Va bene anche anonimizzato.</p></div>
+      <div class="cx-step"><i>2</i><h3>Entro 48 ore vedete il risultato</h3><p>Vi restituiamo i dati come il software li leggerebbe, con i campi estratti e i punti dubbi.</p></div>
+      <div class="cx-step"><i>3</i><h3>Decidete con i numeri veri</h3><p>Se ha senso, ne parliamo. Altrimenti restano la prova e il calcolo, senza impegno.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="dark" id="cta-calcolatore">
   <div class="wrap">
     <p class="eyebrow">Primo passo</p>
     <h2>Misuriamolo sui vostri documenti.</h2>
-    <p class="muted" style="max-width:620px">Mandateci un documento reale, anche anonimizzato: un ordine, una fattura, una richiesta di preventivo. Entro 48 ore vi restituiamo come il software lo leggerebbe, senza impegno.</p>
-    <div class="cta-row" style="margin-top:30px"><a class="btn hot" href="contatti.html">Richiedi la prova</a></div>
+    <p class="muted" style="max-width:620px">Una prova gratuita su un documento reale vale più di qualsiasi stima. Rispondiamo di persona e senza impegno.</p>
+    <div class="cx-ctas"><a class="btn hot" href="contatti.html">Richiedi la prova gratuita</a><a class="btn ghost" href="mailto:info@stadera.tech?subject=Prova%20sui%20nostri%20documenti">Scrivi a info@stadera.tech</a></div>
+    <div class="cx-contact"><span>Oppure chiamate Emanuele: <a href="tel:+393208994451">320 899 4451</a></span></div>
   </div>
 </section>
+
+<div class="cx-bar"><span id="cx-bar-t">Misuriamolo sui vostri documenti</span><a class="btn hot" href="contatti.html">Richiedi la prova</a></div>
 
 <script>
 (function () {
@@ -86,8 +142,15 @@
       return '<i style="' + style + '" title="Mese ' + (i + 1) + ': ' + eurF(net) + '"></i>';
     }).join("");
     var payTxt = pay === null ? "non si ripaga con questi dati" : (pay <= M ? "circa " + decF(Math.ceil(pay), 0) + " mesi" : "oltre " + M + " mesi");
+    var headline = pay === null ? "Inserite il costo del progetto per vedere il rientro" : (pay <= M ? "Il progetto rientra in circa " + decF(Math.ceil(pay), 0) + " mesi" : "Con questi dati il rientro supera i " + M + " mesi");
+    var bigEl = g("cx-big"), subEl = g("cx-sub");
+    if (bigEl) {
+      bigEl.innerHTML = pay === null ? "—" : (pay <= M ? "Rientro in <em>" + decF(Math.ceil(pay), 0) + " mesi</em>" : "Oltre <em>" + M + " mesi</em>");
+      subEl.textContent = decF(ore, 0) + " ore recuperate all'anno, pari a " + eurF(valore) + ". Su un progetto da " + eurF(inv) + ".";
+    }
     var good = pay !== null && pay <= 12;
     g("pb-out").innerHTML =
+      '<div class="cx-verdict"><div><h3>' + headline + '</h3><p>Sono stime su cifre di esempio. Con un documento vostro, anche anonimizzato, le sostituiamo con numeri veri, senza impegno.</p></div><a class="btn" href="contatti.html">Richiedi la prova</a></div>' +
       '<div class="rs"><h3>Il conto</h3>' +
       '<div class="two">' +
       '<div class="box"><b>Ore recuperate</b><strong>' + decF(ore, 0) + ' h</strong><span>all\'anno, ' + decF(rec, 2) + ' h al giorno per ' + n + (n === 1 ? ' persona' : ' persone') + '</span></div>' +
