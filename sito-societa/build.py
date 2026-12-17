@@ -52,6 +52,9 @@ PAGES = {
     "calcolatore": ("In quanto tempo si ripaga un progetto di AI · " + SUFFIX,
                     "Calcolatore: ore recuperate, valore del tempo e mese di rientro dell'investimento in un progetto di AI per leggere i documenti d'ufficio. Una stima, da sostituire con i vostri dati.",
                     ["calcolatore"]),
+    "latteria": ("Per la Latteria Ca' De' Stefani · " + SUFFIX,
+                 "Software su misura e intelligenza artificiale per una latteria: conferimenti, lotti, qualità, ordini e documenti. Un incontro di un'ora, senza impegno.",
+                 ["latteria"]),
 }
 PAGE_FILE = {k: k + ".html" for k in PAGES}
 
@@ -61,6 +64,7 @@ NOINDEX_CANON = {
     "imprese-edili": "ambiti.html",
     "distributori": "ambiti.html",
     "calcolatore": "strumenti.html",
+    "latteria": "index.html",
 }
 
 def nav(cur, cls=""):

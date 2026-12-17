@@ -1,0 +1,259 @@
+<style>
+.lt-hero{background:var(--night);color:#e9eef7;position:relative;overflow:hidden;padding:84px 0 64px}
+.lt-hero::before{content:"";position:absolute;right:-160px;top:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(143,168,255,.22),transparent 68%)}
+.lt-hero::after{content:"";position:absolute;left:-120px;bottom:-200px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(39,72,200,.28),transparent 70%)}
+.lt-hero .wrap{position:relative;z-index:1}
+.lt-grid{display:grid;gap:48px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.lt-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.lt-hero .eyebrow{color:#8fa8ff}
+.lt-hero h1{color:#fff;font-size:clamp(34px,4.2vw,52px);line-height:1.06;margin:0 0 22px}
+.lt-hero h1 em{font-style:normal;font-weight:500;color:#8fa8ff}
+.lt-hero .lead{color:#b6c1d4;max-width:600px}
+.lt-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.lt-pills li{border:1px solid var(--nline);border-radius:999px;padding:8px 16px;font-size:13.5px;color:#cbd5e6}
+.lt-pills li b{color:#fff;font-weight:500}
+.lt-card{background:#fff;color:var(--ink);border-radius:3px;padding:34px 34px 30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.65);position:relative}
+.lt-card .tag{font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.lt-who{display:flex;gap:18px;align-items:center;margin:16px 0 18px}
+.lt-who img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.lt-who b{display:block;font:500 clamp(24px,3vw,30px) var(--display);letter-spacing:-.01em;line-height:1.1}
+.lt-who span{font-size:13.5px;color:var(--muted)}
+.lt-tel{display:block;font:300 clamp(40px,5.2vw,56px) var(--display);letter-spacing:-.02em;color:var(--accent);line-height:1.05;margin:4px 0 6px;white-space:nowrap}
+.lt-tel{border:0!important;text-decoration:none}
+.lt-tel:hover{color:var(--ink)}
+.lt-card p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.lt-card .row{display:flex;gap:10px;flex-wrap:wrap}
+.lt-card .mail{display:block;margin-top:16px;font-size:14.5px;color:var(--muted)}
+.lt-card .mail a{color:var(--ink);border-bottom:1px solid var(--line)}
+.lt-flow{margin-top:56px;border-top:1px solid var(--nline);padding-top:36px}
+.lt-flow small{display:block;font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#93a0b6;margin-bottom:6px}
+.lt-flow svg{width:100%;height:auto;display:block}
+.lt-flow .st{cursor:pointer}
+.lt-flow .st circle.n{fill:var(--night2);stroke:#4b5d82;stroke-width:1.5;transition:.25s}
+.lt-flow .st:hover circle.n,.lt-flow .st.on circle.n{fill:#2748c8;stroke:#8fa8ff}
+.lt-flow text{font-family:var(--sans)}
+.lt-flow .lab{fill:#e9eef7;font-size:15px;font-weight:500}
+.lt-flow .bd circle{fill:#2748c8}
+.lt-flow .bd text{fill:#fff;font-size:10.5px;font-weight:600}
+.lt-flow .hint{fill:#93a0b6;font-size:12.5px}
+.lt-cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:44px}
+.lt-c{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:30px 28px 26px;position:relative;transition:border-color .3s,box-shadow .4s,transform .3s}
+.lt-c:hover,.lt-c.hl{border-color:var(--accent);box-shadow:0 24px 50px -34px rgba(39,72,200,.55);transform:translateY(-2px)}
+.lt-c .nn{position:absolute;right:22px;top:22px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:600 12px var(--sans);display:flex;align-items:center;justify-content:center}
+.lt-c small{display:block;font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lt-c h3{font-size:22px;margin:0 0 10px;padding-right:44px}
+.lt-c p{margin:0;color:var(--muted);font-size:15px}
+.lt-c em{display:block;margin-top:14px;font-style:normal;font-size:14px;font-weight:500;color:var(--ok)}
+.lt-dash{display:grid;gap:36px;align-items:center;grid-template-columns:minmax(0,1fr);margin-top:44px}
+@media(min-width:900px){.lt-dash{grid-template-columns:minmax(0,.8fr) 60px minmax(0,1.2fr)}}
+.lt-src{display:grid;gap:10px}
+.lt-src div{border:1px dashed #aeb8c8;border-radius:2px;padding:14px 18px;color:var(--muted);font-size:15px;background:#fff;transition:.3s}
+.lt-arrow{font:300 40px var(--display);color:var(--accent);text-align:center}
+.lt-board{background:#fff;border:1px solid var(--line);border-radius:3px;padding:26px 28px 20px;box-shadow:0 30px 60px -44px rgba(11,20,38,.5)}
+.lt-board b{display:block;font:500 18px var(--display)}
+.lt-board span{font-size:12.5px;color:#8a93a3}
+.lt-board svg{width:100%;height:auto;margin-top:10px}
+.lt-board .bar{transform-origin:bottom;animation:lt-grow 1s var(--ease) both}
+@keyframes lt-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lt-steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:40px}
+.lt-step{border-top:2px solid var(--ink);padding-top:18px}
+.lt-step i{font:300 40px var(--display);font-style:normal;color:var(--accent);display:block;line-height:1;margin-bottom:12px}
+.lt-step h3{font-size:20px;margin-bottom:8px}
+.lt-step p{margin:0;font-size:15px;color:var(--muted)}
+.lt-about{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);margin-top:36px}
+@media(min-width:900px){.lt-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lt-vals{display:grid;gap:18px;padding:0;list-style:none;margin:0}
+.lt-vals li{border-left:2px solid var(--accent);padding:2px 0 2px 18px}
+.lt-vals b{display:block;font:500 18px var(--display);margin-bottom:3px}
+.lt-vals span{color:var(--muted);font-size:15px}
+.lt-final{background:var(--night);color:#e9eef7;padding:84px 0;position:relative;overflow:hidden;text-align:center}
+.lt-final::before{content:"";position:absolute;left:50%;top:-220px;width:620px;height:620px;margin-left:-310px;border-radius:50%;background:radial-gradient(circle,rgba(143,168,255,.22),transparent 68%)}
+.lt-final .wrap{position:relative}
+.lt-final .eyebrow{color:#8fa8ff}
+.lt-final h2{color:#fff;font-size:clamp(30px,4.2vw,50px)}
+.lt-final h2 em{font-style:normal;font-weight:500;color:#8fa8ff}
+.lt-final .nm{font:500 clamp(24px,3vw,32px) var(--display);margin:34px 0 4px;color:#fff}
+.lt-final .tel{display:inline-block;font:300 clamp(52px,9vw,104px) var(--display);letter-spacing:-.03em;color:#fff;line-height:1.02}
+.lt-final .tel{border:0!important;text-decoration:none}
+.lt-final .tel:hover{color:#8fa8ff}
+.lt-final .sub{color:#a9b5c9;margin:10px auto 30px;max-width:520px}
+.lt-final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lt-final .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.lt-final .btn.ghost:hover{background:#fff;color:var(--night)}
+.lt-bar{display:none}
+@media(max-width:700px){
+  .lt-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--night);padding:10px 16px;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+  .lt-bar span{color:#cbd5e6;font-size:12.5px;line-height:1.3}
+  .lt-bar b{display:block;color:#fff;font-weight:500;font-size:14px}
+  .lt-bar .btn{padding:11px 18px;font-size:12px;white-space:nowrap}
+  body{padding-bottom:66px}
+  .lt-hero{padding:56px 0 44px}
+}
+@media(prefers-reduced-motion:reduce){.lt-board .bar{animation:none}}
+</style>
+
+<section class="lt-hero">
+  <div class="wrap">
+    <div class="lt-grid">
+      <div>
+        <p class="eyebrow">Per la Latteria Ca' De' Stefani</p>
+        <h1>Dal latte alla forma,<br><em>ogni dato al suo posto.</em></h1>
+        <p class="lead">Siamo Stadera, una società di Crema che sviluppa software su misura e, dove serve, vi integra l'intelligenza artificiale. Abbiamo letto il vostro sito e pensato a dove un software può togliere lavoro a chi si occupa di conferimenti, lotti, qualità e documenti. Il casaro continua a fare il casaro.</p>
+        <ul class="lt-pills">
+          <li><b>Un'ora</b> di incontro</li>
+          <li><b>Senza impegno</b></li>
+          <li>Da voi, da noi o in <b>videochiamata</b></li>
+        </ul>
+      </div>
+      <aside class="lt-card" aria-label="Contatto diretto">
+        <span class="tag">Parlate direttamente con me</span>
+        <div class="lt-who">
+          <img src="img/emanuele-coti-zelati.png" alt="Emanuele Coti Zelati" width="72" height="72">
+          <div><b>Emanuele Coti Zelati</b><span>Cofondatore di Stadera</span></div>
+        </div>
+        <a class="lt-tel" href="tel:+393208994451">320 899 4451</a>
+        <p>Chiamate o scrivetemi: fissiamo un'ora, nel giorno e nel posto che vi sono più comodi.</p>
+        <div class="row">
+          <a class="btn hot" href="tel:+393208994451">Chiama ora</a>
+          <a class="btn ghost" href="mailto:info@stadera.tech?subject=Incontro%20con%20la%20Latteria%20Ca'%20De'%20Stefani">Scrivimi</a>
+        </div>
+        <span class="mail">oppure <a href="mailto:info@stadera.tech?subject=Incontro%20con%20la%20Latteria%20Ca'%20De'%20Stefani">info@stadera.tech</a></span>
+      </aside>
+    </div>
+
+    <div class="lt-flow">
+      <small>Il percorso del latte e dove possiamo inserirci</small>
+      <svg viewBox="0 0 960 170" role="img" aria-label="Percorso: latte dai soci, analisi, caseificazione, salatura, stagionatura, spedizione, con le aree di intervento numerate">
+        <line x1="70" y1="52" x2="890" y2="52" stroke="#33415f" stroke-width="2"/>
+        <circle r="5" fill="#8fa8ff"><animateMotion dur="7s" repeatCount="indefinite" path="M70 52 L890 52"/></circle>
+        <g id="lt-stages"></g>
+        <text class="hint" x="480" y="160" text-anchor="middle">Passate il mouse su una tappa per vedere le aree coinvolte</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="lt-fare">
+  <div class="wrap">
+    <p class="eyebrow">Cosa possiamo fare per voi</p>
+    <h2>Sei aree dove <em>un software toglie lavoro.</em></h2>
+    <p class="lead" style="max-width:680px">Sono ipotesi, costruite da ciò che si vede dall'esterno. Nell'incontro le verifichiamo con voi e teniamo solo quelle che hanno senso.</p>
+    <div class="lt-cards">
+      <article class="lt-c" data-n="01"><span class="nn">01</span><small>Conferimenti</small><h3>Latte e analisi dei soci</h3><p>Conferimenti e risultati analitici raccolti in un unico quadro, per socio e per periodo, con avvisi sugli scostamenti e prospetti per i soci e per il consiglio.</p><em>Software su misura: nessuna AI necessaria.</em></article>
+      <article class="lt-c" data-n="02"><span class="nn">02</span><small>Tracciabilità</small><h3>Lotti e forme</h3><p>Un registro unico dal conferimento alla spedizione: lotto, marchiatura, stagionatura, giacenze di magazzino e formati confezionati.</p><em>Audit e controlli del Consorzio molto più rapidi.</em></article>
+      <article class="lt-c" data-n="03"><span class="nn">03</span><small>Qualità</small><h3>IFS e documentazione</h3><p>Registri, non conformità, azioni correttive e scadenze di tarature e analisi. L'assistente prepara le bozze e controlla la coerenza tra documenti.</p><em>Il responsabile qualità verifica e firma.</em></article>
+      <article class="lt-c" data-n="04"><span class="nn">04</span><small>Clienti</small><h3>Ordini, spedizioni, estero</h3><p>Ordini e listini per formato (pezzo, porzionato, grattugiato), DDT e fatture, schede tecniche e certificati anche in più lingue, richieste d'offerta.</p><em>Meno ricopiature, meno errori sui documenti.</em></article>
+      <article class="lt-c" data-n="05"><span class="nn">05</span><small>Cooperativa</small><h3>Soci e amministrazione</h3><p>Estratti conto e prospetti per i soci, report per la direzione, raccolta dei documenti per le rendicontazioni dei bandi (PSR, PNRR).</p><em>La direzione vede i numeri senza chiederli.</em></article>
+      <article class="lt-c" data-n="06"><span class="nn">06</span><small>Punto vendita</small><h3>Spaccio e riordini</h3><p>Giacenze, prodotti in scadenza e riordini ai fornitori dello spaccio, collegati al resto dei dati.</p><em>Anche le cose piccole contano.</em></article>
+    </div>
+  </div>
+</section>
+
+<section id="lt-quadro" style="background:var(--soft)">
+  <div class="wrap">
+    <p class="eyebrow">Come cambia il lavoro</p>
+    <h2>Da dati sparsi <em>a un quadro unico.</em></h2>
+    <div class="lt-dash">
+      <div class="lt-src"><div>Fogli di calcolo</div><div>Programma di gestione</div><div>Registri cartacei</div><div>Email e PDF</div></div>
+      <div class="lt-arrow" aria-hidden="true">→</div>
+      <div class="lt-board">
+        <b>Conferimenti per socio</b><span>Esempio illustrativo, dati di fantasia</span>
+        <svg viewBox="0 0 400 150" role="img" aria-label="Grafico illustrativo dei conferimenti per socio con una soglia e uno scostamento evidenziato">
+          <line x1="10" x2="390" y1="110" y2="110" stroke="#dde2ea"/>
+          <line x1="10" x2="390" y1="56" y2="56" stroke="#2748c8" stroke-dasharray="5 5" stroke-width="1.2"/>
+          <text x="10" y="40" font-size="11" fill="#2748c8" font-family="IBM Plex Sans,sans-serif">- - soglia concordata</text>
+          <g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#5a6475" text-anchor="middle">
+            <rect class="bar" style="animation-delay:.0s" x="26" y="42" width="34" height="68" rx="3" fill="#2748c8"/><text x="43" y="128">Socio A</text>
+            <rect class="bar" style="animation-delay:.1s" x="88" y="62" width="34" height="48" rx="3" fill="#2748c8"/><text x="105" y="128">Socio B</text>
+            <rect class="bar" style="animation-delay:.2s" x="150" y="32" width="34" height="78" rx="3" fill="#2748c8"/><text x="167" y="128">Socio C</text>
+            <rect class="bar" style="animation-delay:.3s" x="212" y="52" width="34" height="58" rx="3" fill="#2748c8"/><text x="229" y="128">Socio D</text>
+            <rect class="bar" style="animation-delay:.4s" x="274" y="86" width="34" height="24" rx="3" fill="#c9a24d"/><text x="291" y="128">Socio E</text>
+            <text x="291" y="78" fill="#a67f2c" font-weight="600">scostamento</text>
+            <rect class="bar" style="animation-delay:.5s" x="336" y="38" width="34" height="72" rx="3" fill="#2748c8"/><text x="353" y="128">Socio F</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="muted" style="max-width:640px;margin-top:30px">Non sostituiamo il gestionale che usate: ci colleghiamo. Dove un programma di settore già fa il lavoro, ve lo diciamo.</p>
+  </div>
+</section>
+
+<section id="lt-chi">
+  <div class="wrap">
+    <p class="eyebrow">Chi siamo</p>
+    <h2>Stadera, <em>da Crema.</em></h2>
+    <div class="lt-about">
+      <div>
+        <p class="lead" style="margin-top:0">Sviluppiamo software su misura per le piccole e medie imprese e ci integriamo l'AI solo dove porta un risultato misurabile. Siamo due soci con formazioni diverse, informatica e ingegneria, e un metodo solo: capire i dati prima di scegliere lo strumento, e lasciare l'ultima parola a una persona.</p>
+        <p>Io, Emanuele, lavoro da vent'anni dove la tecnologia incontra le persone: formazione, coordinamento di progetti, consulenza informatica e sviluppo di soluzioni digitali.</p>
+      </div>
+      <ul class="lt-vals">
+        <li><b>Si parte dai vostri dati</b><span>Prima si misura, poi si costruisce. A volte la soluzione migliore è più semplice di quanto sembri, e lo diciamo.</span></li>
+        <li><b>L'AI prepara, la persona decide</b><span>Ogni risultato è controllato da una persona. La conformità di una partita e le decisioni sulla qualità restano al responsabile.</span></li>
+        <li><b>Il tempo prima e dopo, misurati</b><span>Su un vostro documento, anche anonimizzato, con criteri concordati in anticipo.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lt-incontro" style="background:var(--soft)">
+  <div class="wrap">
+    <p class="eyebrow">L'incontro</p>
+    <h2>Un'ora. <em>Senza impegno.</em></h2>
+    <p class="lead" style="max-width:640px">Non vi chiediamo di comprare niente e non vi presentiamo un listino. Vi chiediamo un'ora per capirci.</p>
+    <div class="lt-steps">
+      <div class="lt-step"><i>1</i><h3>Ascoltiamo come lavorate</h3><p>Come arrivano il latte e i documenti, dove si perde tempo, quali programmi usate già.</p></div>
+      <div class="lt-step"><i>2</i><h3>Guardiamo un documento vostro</h3><p>Un registro, una scheda tecnica, un foglio di analisi: anche anonimizzato. Vediamo insieme che cosa si può fare.</p></div>
+      <div class="lt-step"><i>3</i><h3>Vi diciamo cosa ha senso</h3><p>Anche se la risposta è «niente» o «una cosa piccola». Se vorrete andare avanti, lo deciderete voi, quando vorrete.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lt-final">
+  <div class="wrap">
+    <p class="eyebrow">Fissiamo l'ora</p>
+    <h2>Chiamatemi, <em>senza impegno.</em></h2>
+    <p class="nm">Emanuele Coti Zelati</p>
+    <a class="tel" href="tel:+393208994451">320 899 4451</a>
+    <p class="sub">Rispondo di persona. Se non riesco, vi richiamo io.</p>
+    <div class="row">
+      <a class="btn hot" href="tel:+393208994451">Chiama ora</a>
+      <a class="btn ghost" href="mailto:info@stadera.tech?subject=Incontro%20con%20la%20Latteria%20Ca'%20De'%20Stefani">Scrivi a info@stadera.tech</a>
+    </div>
+  </div>
+</section>
+
+<div class="lt-bar"><span><b>Emanuele Coti Zelati</b>320 899 4451</span><a class="btn hot" href="tel:+393208994451">Chiama</a></div>
+
+<script>
+(function () {
+  var st = [["Latte dai soci", ["01", "05"]], ["Analisi", ["01", "03"]], ["Caseificazione", ["02", "03"]],
+            ["Salatura", ["02"]], ["Stagionatura", ["02", "03"]], ["Spedizione", ["04", "06"]]];
+  var g = document.getElementById("lt-stages");
+  if (!g) return;
+  var NS = "http://www.w3.org/2000/svg", out = "";
+  st.forEach(function (s, i) {
+    var x = 70 + i * 164, bx = x - (s[1].length - 1) * 17;
+    out += '<g class="st" data-a="' + s[1].join(" ") + '"><circle class="n" cx="' + x + '" cy="52" r="15"/>' +
+      '<text class="lab" x="' + x + '" y="96" text-anchor="middle">' + s[0] + '</text><g class="bd">';
+    s[1].forEach(function (n, j) {
+      out += '<circle cx="' + (bx + j * 34) + '" cy="124" r="14"/><text x="' + (bx + j * 34) + '" y="128" text-anchor="middle">' + n + '</text>';
+    });
+    out += "</g></g>";
+  });
+  g.innerHTML = out;
+  var cards = [].slice.call(document.querySelectorAll(".lt-c"));
+  function mark(list) {
+    cards.forEach(function (c) { c.classList.toggle("hl", !!list && list.indexOf(c.getAttribute("data-n")) > -1); });
+  }
+  [].slice.call(g.querySelectorAll(".st")).forEach(function (el) {
+    var list = el.getAttribute("data-a").split(" ");
+    el.addEventListener("mouseenter", function () { mark(list); el.classList.add("on"); });
+    el.addEventListener("mouseleave", function () { mark(null); el.classList.remove("on"); });
+    el.addEventListener("click", function () {
+      var t = document.querySelector('.lt-c[data-n="' + list[0] + '"]');
+      if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+})();
+</script>
