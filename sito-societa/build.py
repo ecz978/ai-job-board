@@ -63,6 +63,25 @@ AZIENDE = {
     "latteria-arcreman": ("A.R.CRE.MAN.", "Incontro con A.R.CRE.MAN."),
     "latteria-pandino": ("l'Antica Latteria Agricola di Pandino", "Incontro con l'Antica Latteria Agricola di Pandino"),
 }
+SITO_SI = "Abbiamo letto il vostro sito e pensato "
+SITO_NO = "Conosciamo il mondo delle latterie cremonesi e abbiamo pensato "
+# Varianti di testo per azienda: lista di (vecchio, nuovo) applicata al modello
+VARIANTI = {
+    "latteria-pizzighettonese": [
+        ('["Caseificazione", ["02", "03"]],\n            ["Salatura", ["02"]], ["Stagionatura", ["02", "03"]], ["Spedizione", ["04", "06"]]',
+         '["Filatura", ["02", "03"]],\n            ["Formatura", ["02", "06"]], ["Stagionatura", ["02", "03"]], ["Consegna GDO", ["04"]]'),
+        ("Un registro unico dal conferimento alla spedizione: lotto, marchiatura, stagionatura, giacenze di magazzino e formati confezionati.",
+         "Un registro unico dal conferimento alla consegna: lotto, filatura, stagionatura, giacenze e pezzature confezionate (forme grandi, mandarini, porzionati)."),
+        ("Audit e controlli del Consorzio molto più rapidi.", "Audit dei clienti e del Consorzio molto più rapidi."),
+        ("Ordini, spedizioni, estero", "Ordini GDO e consegne"),
+        ("Ordini e listini per formato (pezzo, porzionato, grattugiato), DDT e fatture, schede tecniche e certificati anche in più lingue, richieste d'offerta.",
+         "Ordini e listini per pezzatura, consegne programmate verso la grande distribuzione, DDT e fatture, schede tecniche e certificati richiesti dai clienti, richieste d'offerta."),
+        ("Punto vendita", "Produzione"), ("Spaccio e riordini", "Programmi e confezionamento"),
+        ("Giacenze, prodotti in scadenza e riordini ai fornitori dello spaccio, collegati al resto dei dati.",
+         "Programmi di filatura e confezionamento, giacenze di imballi e semilavorati, resa per lotto, collegati al resto dei dati."),
+        ("Anche le cose piccole contano.", "Meno fogli tra reparto e ufficio."),
+    ],
+}
 for _s, (_n, _o) in AZIENDE.items():
     if _s not in PAGES:
         PAGES[_s] = ("Per %s · " % _n + SUFFIX, PAGES["latteria"][1], ["latteria"])
@@ -91,6 +110,10 @@ for slug, (title, desc, parts) in PAGES.items():
     if slug in AZIENDE:
         from urllib.parse import quote
         body = body.replace("{{AZ_URL}}", quote(AZIENDE[slug][1], safe="'")).replace("{{AZ}}", AZIENDE[slug][0])
+        for _old, _new in VARIANTI.get(slug, []):
+            assert _old in body, (slug, _old[:40])
+            body = body.replace(_old, _new)
+        body = body.replace("{{CONOSCIAMO}}", SITO_SI if slug in ("latteria", "latteria-pizzighettonese") else SITO_NO)
     foot = " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in NAV + [("contatti", "Contatti")])
     foot += " · " + " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in [("privacy", "Privacy"), ("cookie", "Cookie")])
     html = (layout.replace("{{title}}", title).replace("{{desc}}", desc).replace("{{page}}", slug)
