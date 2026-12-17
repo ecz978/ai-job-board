@@ -56,6 +56,16 @@ PAGES = {
                  "Software su misura e intelligenza artificiale per una latteria: conferimenti, lotti, qualità, ordini e documenti. Un incontro di un'ora, senza impegno.",
                  ["latteria"]),
 }
+# Pagine per azienda dal modello pages/_latteria.html: slug -> (nome, nome per oggetto mail)
+AZIENDE = {
+    "latteria": ("la Latteria Ca' De' Stefani", "Incontro con la Latteria Ca' De' Stefani"),
+    "latteria-pizzighettonese": ("la Latteria Pizzighettonese", "Incontro con la Latteria Pizzighettonese"),
+    "latteria-arcreman": ("A.R.CRE.MAN.", "Incontro con A.R.CRE.MAN."),
+    "latteria-pandino": ("l'Antica Latteria Agricola di Pandino", "Incontro con l'Antica Latteria Agricola di Pandino"),
+}
+for _s, (_n, _o) in AZIENDE.items():
+    if _s not in PAGES:
+        PAGES[_s] = ("Per %s · " % _n + SUFFIX, PAGES["latteria"][1], ["latteria"])
 PAGE_FILE = {k: k + ".html" for k in PAGES}
 
 # Pagine di outreach: fuori dal menu principale (non in NAV) e non indicizzate,
@@ -66,6 +76,8 @@ NOINDEX_CANON = {
     "calcolatore": "strumenti.html",
     "latteria": "index.html",
 }
+for _s in ("latteria-pizzighettonese", "latteria-arcreman", "latteria-pandino"):
+    NOINDEX_CANON[_s] = "index.html"
 
 def nav(cur, cls=""):
     return "\n".join('      <a href="%s.html"%s>%s</a>' % (s, ' class="active" aria-current="page"' if s == cur else "", t) for s, t in NAV)
@@ -76,6 +88,9 @@ if OUT.exists():
 OUT.mkdir()
 for slug, (title, desc, parts) in PAGES.items():
     body = "".join(rd("pages/_%s.html" % p) for p in parts)
+    if slug in AZIENDE:
+        from urllib.parse import quote
+        body = body.replace("{{AZ_URL}}", quote(AZIENDE[slug][1], safe="'")).replace("{{AZ}}", AZIENDE[slug][0])
     foot = " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in NAV + [("contatti", "Contatti")])
     foot += " · " + " · ".join('<a href="%s.html">%s</a>' % (s, t) for s, t in [("privacy", "Privacy"), ("cookie", "Cookie")])
     html = (layout.replace("{{title}}", title).replace("{{desc}}", desc).replace("{{page}}", slug)
